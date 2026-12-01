@@ -1,5 +1,6 @@
 from scrapers.base import BaseScraper
 from scrapers.atacadao import AtacadaoScraper
+from scrapers.mercantilatacado import MercantilAtacadoScraper
 from scrapers.stock import StockScraper
 from scrapers.asun import AsunScraper
 from scrapers.fort import FortScraper
@@ -14,12 +15,15 @@ from scrapers.levemax import LevemaxScraper
 from scrapers.mega import MegaScraper
 from scrapers.cetap import CetapScraper
 from scrapers.redemachado import RedeMachadoScraper
+from scrapers.machadao import MachadaoScraper
 from scrapers.casaaurora import CasaAuroraScraper
 from scrapers.delmoro import DelMoroScraper
+from scrapers.mateusmais import MateusMaisScraper
 from scrapers.rappi import RappiScraper, RappiCondorScraper, RappiBarateiroScraper
 
 SCRAPERS_DISPONIVEIS: dict[str, type[BaseScraper]] = {
     "atacadao": AtacadaoScraper,
+    "mercantilatacado": MercantilAtacadoScraper,
     "stock": StockScraper,
     "asun": AsunScraper,
     "fort": FortScraper,
@@ -37,8 +41,10 @@ SCRAPERS_DISPONIVEIS: dict[str, type[BaseScraper]] = {
     "mega": MegaScraper,
     "cetap": CetapScraper,
     "redemachado": RedeMachadoScraper,
+    "machadao": MachadaoScraper,
     "casaaurora": CasaAuroraScraper,
     "delmoro": DelMoroScraper,
+    "mateusmais": MateusMaisScraper,
 }
 
 __all__ = ["BaseScraper", "SCRAPERS_DISPONIVEIS"]

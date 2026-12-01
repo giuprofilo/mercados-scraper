@@ -8,6 +8,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 import config as config
 from database import Produto
 from scrapers.base import BaseScraper
+from scrapers.casaaurora import CasaAuroraScraper
 from utils.parsers import (
     parse_preco,
     extrair_quantidade_e_unidade,
@@ -97,11 +98,54 @@ class AtacadaoScraper(BaseScraper):
 
         return resultado
 
+    def _preco_carrinho_ate_1kg(self, url_produto: str) -> Optional[tuple[float, float, int]]:
+        """Abre a página do produto, aumenta a quantidade até o peso ser >= 1 kg (pode passar um
+        pouco, nunca ficar abaixo) e lê o "Resumo da compra". Devolve (preço, peso_kg, unidades)."""
+        pagina = self.page.context.new_page()
+        try:
+            pagina.goto(url_produto, timeout=config.NAV_TIMEOUT_MS)
+            campo = pagina.locator("[data-testid='pdp-quantity-selector-input']")
+            campo.wait_for(timeout=15000)
+            mais = pagina.locator("[data-testid='pdp-quantity-selector-increase']")
+            for n_un in range(1, 31):
+                texto = campo.input_value()
+                m = re.match(r"\s*([\d.,]+)\s*(kg|g)\b", texto, re.IGNORECASE)
+                if not m:
+                    return None
+                peso = float(m.group(1).replace(".", "").replace(",", "."))
+                peso = peso if m.group(2).lower() == "kg" else peso / 1000
+                if peso >= 1.0:
+                    corpo = re.sub(r"\s+", " ", pagina.locator("main").first.inner_text())
+                    r = re.search(r"Resumo da compra:\s*R\$\s*([\d.]+,\d{2})", corpo)
+                    preco = parse_preco(r.group(1)) if r else None
+                    return (preco, round(peso, 3), n_un) if preco else None
+                mais.click()
+                pagina.wait_for_timeout(600)
+            return None
+        except Exception as e:
+            logger.warning("Falha ao somar o carrinho de %s: %s", url_produto, e)
+            return None
+        finally:
+            pagina.close()
+
+    @staticmethod
+    def _peso_da_unidade_kg(card) -> Optional[float]:
+        """Peso aproximado da unidade de um produto de peso variável, em kg ("1un / Aprox. 150g")."""
+        m = re.search(
+            r"1\s*un\s*/\s*Aprox\.?\s*([\d.,]+)\s*(kg|g)\b",
+            card.get_text(" ", strip=True),
+            re.IGNORECASE,
+        )
+        if not m:
+            return None
+        valor = float(m.group(1).replace(".", "").replace(",", "."))
+        return valor if m.group(2).lower() == "kg" else valor / 1000
+
     def _salvar_debug_pagina_vazia(self, categoria: str) -> None:
         logs_dir = os.path.join(config.BASE_DIR, "logs")
         os.makedirs(logs_dir, exist_ok=True)
         nome_arquivo = (
-            f"debug_vazio_{categoria.replace(' ', '_').replace(',', '')}.html"
+            f"debug_vazio_{categoria.replace(' ', '_').replace(',', '').replace('/', '-')}.html"
         )
         caminho = os.path.join(logs_dir, nome_arquivo)
         with open(caminho, "w", encoding="utf-8") as f:
@@ -143,8 +187,8 @@ class AtacadaoScraper(BaseScraper):
 
                     nome = nome_el.get("title") or nome_el.get_text(strip=True)
 
-                    if palavras_chave and not any(
-                        pk.lower() in nome.lower() for pk in palavras_chave
+                    if palavras_chave and not CasaAuroraScraper._nome_confere(
+                        nome, palavras_chave
                     ):
                         continue
 
@@ -170,6 +214,25 @@ class AtacadaoScraper(BaseScraper):
                             if href.startswith("http")
                             else f"https://www.atacadao.com.br{href}"
                         )
+
+                    # Peso variável com unidade < 1 kg (hortifrúti a granel, bisteca, moída, fígado,
+                    # queijo de coalho na peça): o cartão mostra o preço de UMA unidade (ex.: 150g,
+                    # 300g), não o do kg. Enche o carrinho da página do produto até 1 kg ou pouco mais
+                    # (nunca abaixo) e usa o "Resumo da compra". Mercearia embalada não tem "Aprox.".
+                    peso_card = self._peso_da_unidade_kg(card)
+                    if peso_card and peso_card < 1.0:
+                        carrinho = (
+                            self._preco_carrinho_ate_1kg(url_produto) if url_produto else None
+                        ) or (self._preco_carrinho_ate_1kg(url_produto) if url_produto else None)
+                        if not carrinho:
+                            # Sem o valor do carrinho só restaria o preço de uma unidade (enganoso).
+                            logger.warning("Sem preço do carrinho até 1kg, ignorado: %s", nome)
+                            continue
+                        preco_base, peso_total, n_un = carrinho
+                        preco_atacado = None
+                        quantidade, unidade = None, None
+                        peso_txt = f"{peso_total:g}".replace(".", ",")
+                        nome = f"{nome} ({n_un} un. = ~{peso_txt}kg)"
 
                     caminho_print = None
                     if getattr(config, "SALVAR_PRINTS_ITENS", False):

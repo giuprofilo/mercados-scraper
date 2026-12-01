@@ -23,6 +23,7 @@ LOGS_DIR = os.path.join(config.BASE_DIR, "logs")
 # Adicione uma linha aqui pra cada fornecedor novo.
 DOMINIO_PARA_FORNECEDOR = {
     # "atacadao.com.br": "atacadao",
+    "mercantilatacado.com.br": "mercantilatacado",
     # "stokonline.com.br": "stock",
     # "asunonline.com.br": "asun",
     "fortatacadista.com.br": "fort",
@@ -38,6 +39,7 @@ DOMINIO_PARA_FORNECEDOR = {
     "redemachado.com.br": "redemachado",
     "casaaurorasupermercados.com.br": "casaaurora",
     "delmorosupermercados.com.br": "delmoro",
+    "mateusmais.com.br": "mateusmais",
 }
 
 
