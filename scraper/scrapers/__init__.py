@@ -1,5 +1,6 @@
 from scrapers.base import BaseScraper
 from scrapers.atacadao import AtacadaoScraper
+from scrapers.mercantilatacado import MercantilAtacadoScraper
 from scrapers.stock import StockScraper
 from scrapers.asun import AsunScraper
 from scrapers.fort import FortScraper
@@ -22,6 +23,7 @@ from scrapers.rappi import RappiScraper, RappiCondorScraper, RappiBarateiroScrap
 
 SCRAPERS_DISPONIVEIS: dict[str, type[BaseScraper]] = {
     "atacadao": AtacadaoScraper,
+    "mercantilatacado": MercantilAtacadoScraper,
     "stock": StockScraper,
     "asun": AsunScraper,
     "fort": FortScraper,

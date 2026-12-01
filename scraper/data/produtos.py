@@ -23,6 +23,7 @@ from data.tarefas.ifood import TAREFAS_IFOOD
 from data.tarefas.levemax import TAREFAS_LEVEMAX
 from data.tarefas.mateusmais import TAREFAS_MATEUSMAIS
 from data.tarefas.mega import TAREFAS_MEGA
+from data.tarefas.mercantilatacado import TAREFAS_MERCANTILATACADO
 from data.tarefas.rappi import TAREFAS_RAPPI
 from data.tarefas.rappi_barateiro import TAREFAS_RAPPI_BARATEIRO
 from data.tarefas.rappi_condor import TAREFAS_RAPPI_CONDOR
@@ -48,6 +49,7 @@ TAREFAS_DE_COLETA = [
     # *TAREFAS_IFOOD,
     # *TAREFAS_LEVEMAX,
     # *TAREFAS_MEGA,
+    # *TAREFAS_MERCANTILATACADO,
     # *TAREFAS_MATEUSMAIS,
     # *TAREFAS_RAPPI,
     # *TAREFAS_RAPPI_CONDOR,
