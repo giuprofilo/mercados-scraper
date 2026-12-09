@@ -81,6 +81,17 @@ class MercantilAtacadoScraper(BaseScraper):
         m = re.search(r"Receber em casa:\s*(\d{5}-?\d{3})", texto)
         return m.group(1) if m else None
 
+    def _abrir_modal_de_entrega(self) -> None:
+        # Com região já definida (entrega ou retirada) o cabeçalho troca o convite por "Alterar".
+        alterar = self.page.get_by_text("Alterar", exact=True).locator("visible=true")
+        if alterar.count():
+            alterar.first.click(timeout=8000)
+        else:
+            self.page.get_by_text("Como deseja receber suas compras?").first.click(
+                timeout=10000
+            )
+        self.page.wait_for_timeout(1200)
+
     def definir_cep(self, cep: str) -> None:
         alvo = self._cep_alvo()
         alvo_digitos = re.sub(r"\D", "", alvo)
@@ -99,13 +110,7 @@ class MercantilAtacadoScraper(BaseScraper):
             except Exception:
                 pass
 
-            if atual:
-                self.page.get_by_text("Alterar", exact=True).first.click(timeout=8000)
-            else:
-                self.page.get_by_text("Como deseja receber suas compras?").first.click(
-                    timeout=10000
-                )
-            self.page.wait_for_timeout(1200)
+            self._abrir_modal_de_entrega()
             self.page.get_by_text("Entrega em casa").first.click(timeout=8000)
             self.page.wait_for_timeout(2000)
             self.page.get_by_placeholder("Digite seu CEP").fill(alvo)
