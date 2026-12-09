@@ -40,6 +40,9 @@ DOMINIO_PARA_FORNECEDOR = {
     "casaaurorasupermercados.com.br": "casaaurora",
     "delmorosupermercados.com.br": "delmoro",
     "mateusmais.com.br": "mateusmais",
+    "farol.quitandaria.com": "farol",
+    "quitandaria.com": "quitandaria",
+    "distribuidoraveneza.com.br": "veneza",
 }
 
 

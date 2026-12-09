@@ -102,8 +102,8 @@ INSUMOS: list[tuple[int, str, list[str], list[str]]] = [
      ["farinha+milho", "flocao", "fuba", "-pre-cozido", "-biscoito", "-bolo", "-mistura"]),
     (9, "CEREAIS/FARINHAS", ["farinha"],  # FARINHA, DE TRIGO, CRUA
      ["farinha+trigo", "-integral", "-semolina", "-massa", "-rosca", "-mistura", "-bolo"]),
-    (307, "LEGUMINOSA", ["guandu", "feijao"],  # FEIJÃO GUANDU, CRU
-     ["feijao+guandu", "guandu", "-pronto"]),
+    (307, "LEGUMINOSA", ["guandu", "andu", "feijao"],  # FEIJÃO GUANDU, CRU
+     ["feijao+guandu", "guandu", "feijao+andu", "andu", "-pronto"]),
     (153, "LEGUMINOSA", ["feijao"],  # FEIJÃO, CARIOCA, CRU
      ["feijao+carioca", "-feijoada", "-pronto", "-tempero", "-mistura"]),
     (92, "LEGUMINOSA", ["feijao"],  # FEIJÃO, FRADINHO, CRU
@@ -173,7 +173,7 @@ INSUMOS: list[tuple[int, str, list[str], list[str]]] = [
      ["tomate", "-seco", "-cereja", "-grape", "-sweet", "-molho", "-extrato", "-pelado", "-pure",
       "-caja", "-ketchup", "-catchup", "-saladete", "-sache", "-passata", "-temperado",
       "-triturado", *_HORTI]),
-    (104, "FRUTA", ["umbu"], ["umbu", *_HORTI]),  # UMBU, CRU
+    (104, "FRUTA", ["umbu", "umbu caja"], ["umbu", "umbu-caja", "umbucaja", *_HORTI]),  # UMBU, CRU
     (1, "HORTALIÇAS/VEGETAIS", ["vagem"], ["vagem", *_HORTI]),  # VAGEM, CRUA
     (317, "CEREAIS/FARINHAS", ["xerem", "canjiquinha"],  # XÉREM DE MILHO (TIPO CANJIQUINHA)
      ["xerem", "canjiquinha"]),

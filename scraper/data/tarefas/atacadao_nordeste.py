@@ -40,6 +40,9 @@ _EXTRA = {
     310: ["-mel", "-frutas", "-morango", "-coco"],  # iogurte NATURAL sem sabor
 }
 
+# Carne moída é vendida em bandeja: nesse insumo a bandeja não é excluída.
+_ACEITA_BANDEJA = {212}
+
 TAREFAS_ATACADAO_NORDESTE = [
     {
         "fornecedor": "atacadao",
@@ -47,9 +50,9 @@ TAREFAS_ATACADAO_NORDESTE = [
         "url": f"{_BUSCA}{quote(termo)}",
         "palavras_chave": [
             *[p for p in palavras_chave if p != "@avulso"],
-            *_NAO_INSUMO,
+            *[p for p in _NAO_INSUMO if not (id_fgv in _ACEITA_BANDEJA and p == "-bdj")],
             *_EXTRA.get(id_fgv, []),
-            *([] if id_fgv == 44 or "-bandeja" in palavras_chave else ["-bandeja"]),
+            *([] if id_fgv == 44 or id_fgv in _ACEITA_BANDEJA or "-bandeja" in palavras_chave else ["-bandeja"]),
         ],
     }
     for id_fgv, categoria, termos, palavras_chave in INSUMOS
