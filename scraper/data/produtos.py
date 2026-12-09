@@ -9,6 +9,7 @@ de alimentos de referência fica em data/alimentos.py.
 from data.tarefas.abeve import TAREFAS_ABEVE
 from data.tarefas.armazem import TAREFAS_ARMAZEM
 from data.tarefas.atacadao import TAREFAS_ATACADAO
+from data.tarefas.atacadao_nordeste import TAREFAS_ATACADAO_NORDESTE
 from data.tarefas.casaaurora import TAREFAS_CASAAURORA
 from data.tarefas.cetap import TAREFAS_CETAP
 from data.tarefas.comper import TAREFAS_COMPER
@@ -36,6 +37,7 @@ TAREFAS_DE_COLETA = [
     # *TAREFAS_ARMAZEM,
     # *TAREFAS_ASUN,
     # *TAREFAS_ATACADAO,
+    *TAREFAS_ATACADAO_NORDESTE,
     # *TAREFAS_CASAAURORA,
     # *TAREFAS_CETAP,
     # *TAREFAS_COMPER,
@@ -46,7 +48,7 @@ TAREFAS_DE_COLETA = [
     # *TAREFAS_IFOOD,
     # *TAREFAS_LEVEMAX,
     # *TAREFAS_MEGA,
-    *TAREFAS_MATEUSMAIS,
+    # *TAREFAS_MATEUSMAIS,
     # *TAREFAS_RAPPI,
     # *TAREFAS_RAPPI_CONDOR,
     # *TAREFAS_REDEMACHADO,
